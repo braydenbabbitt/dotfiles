@@ -7,3 +7,7 @@
 	path = tools/tmux-sessionizer
   url = git@github.com:braydenbabbitt/tmux-sessionizer
   branch = main
+[submodule "hermes-panel"]
+	path = hermes-panel
+	url = git@github.com:braydenbabbitt/hermes-panel.git
+	branch = main
