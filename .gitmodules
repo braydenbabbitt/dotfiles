@@ -11,3 +11,7 @@
 	path = hermes-panel
 	url = git@github.com:braydenbabbitt/hermes-panel.git
 	branch = main
+[submodule "gpu-arbiter"]
+	path = gpu-arbiter
+	url = git@github.com:braydenbabbitt/gpu-arbiter.git
+	branch = main
