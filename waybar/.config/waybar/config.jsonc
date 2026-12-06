@@ -101,6 +101,7 @@
     "format-linked": "<span color='#FFA500'> 󱘖 </span>{ifname} (No IP) ",
     "format-disconnected": "<span color='#FF4040'>  </span>Disconnected ",
     "format-alt": "<span color='#00FFFF'> 󰤨 </span>{essid} ",
+    "on-click-right": "ghostty --class=dotfiles.wifi-manager -e impala",
     "interval": 1
   },
   "battery": {

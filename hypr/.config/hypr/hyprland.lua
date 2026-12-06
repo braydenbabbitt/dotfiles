@@ -97,6 +97,7 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("sunshine")
 	hl.exec_cmd("spotify-launcher", { workspace = "12 silent" })
 	hl.exec_cmd("ghostty", { workspace = "7 silent" })
+	hl.exec_cmd("obsidian", { workspace = "2 silent" })
 
 	-- Static GTK theme preferences. These were `exec` (re-run on every reload) in the old
 	-- config; once at startup is enough.
@@ -266,7 +267,6 @@ hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(terminal))
 -- The app list + kill logic lives in the script. See kill-focused-app.sh for the why.
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(scripts .. "/kill-focused-app.sh"))
 
-hl.bind(mainMod .. " + X", hl.dsp.exit())
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
@@ -276,6 +276,7 @@ hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("spotify-launcher"))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("helium-browser"))
 hl.bind(mainMod .. " + O", hl.dsp.exec_cmd("obsidian"))
+hl.bind(mainMod .. " + SHIFT + G", hl.dsp.exec_cmd("gpu-arbiter free"))
 
 -- Toggle waybar (hide/show by process)
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("pkill -x waybar || (waybar & disown)"))
@@ -298,7 +299,6 @@ end
 
 -- Localhost apps — open as dedicated app windows (Chromium --app)
 -- Convention: config/admin apps share the primary app's key with an extra CTRL modifier.
-hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("helium-browser --app=http://localhost:7000")) -- Odysseus
 hl.bind(mainMod .. " + CTRL + A", hl.dsp.exec_cmd("helium-browser --app=http://localhost:8080")) -- ollama (admin)
 
 -- Single-monitor toggle — collapse onto Left/Center/Right; press again to restore
@@ -387,6 +387,15 @@ hl.window_rule({
 	match = { class = "zoom", title = "confirm window" },
 
 	stay_focused = true,
+})
+
+hl.window_rule({
+	name = "wifi-manager-float",
+	match = { class = "^dotfiles\\.wifi-manager$" },
+
+	float = true,
+	size = { 1000, 650 },
+	center = true,
 })
 
 -- "Smart gaps" / "No gaps when only" — uncomment all if you wish to use that.
