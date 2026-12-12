@@ -16,6 +16,7 @@ TOP_ZONE=8        # px from the top edge that counts as "hovering"
 DWELL_MS=150      # how long the cursor must stay in the zone before revealing
 POLL_MS=40        # cursor poll interval
 BAR_HEIGHT=42     # waybar layer height (32px bar + margins); hide below this
+SYSMON_OPEN="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/sysmon/popup-open"  # set while the sysmon popup is open
 
 waybar_running() { pgrep -x waybar >/dev/null; }
 
@@ -41,7 +42,7 @@ while true; do
   fi
 
   if waybar_running; then
-    if [ "$shown_by_script" -eq 1 ] && [ "$y" -ge "$BAR_HEIGHT" ]; then
+    if [ "$shown_by_script" -eq 1 ] && [ "$y" -ge "$BAR_HEIGHT" ] && [ ! -e "$SYSMON_OPEN" ]; then
       # We revealed it and the cursor has left the bar — hide it.
       pkill -x waybar
       shown_by_script=0

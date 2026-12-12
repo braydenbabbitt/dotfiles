@@ -30,9 +30,7 @@
     "custom/mic",
     "custom/audio",
     // "backlight",
-    "custom/temperature",
-    "memory",
-    "cpu",
+    "custom/sysmon",
     "custom/claude",
     "clock"
   ],
@@ -149,13 +147,6 @@
     "signal": 11,
     "tooltip": true
   },
-  "custom/temperature": {
-    "exec": "sensors | awk '/^Package id 0:/ {print int($4)}'",
-    "format": "<span color='#FFA500'> </span>{}°C ",
-    "interval": 5,
-    "tooltip": true,
-    "tooltip-format": "CPU: {}°C"
-  },
   "image#spotify-art": {
     "path": "/home/brayden/.cache/waybar-spotify-art.jpg",
     "size": 18,
@@ -227,13 +218,13 @@
     "signal": 8,
     "tooltip": true
   },
-  "memory": {
-    "format": "<span color='#8A2BE2'>  </span>{used:0.1f}G/{total:0.1f}G ",
-    "tooltip": true,
-    "tooltip-format": "Memory: {used:0.2f}G/{total:0.2f}G"
-  },
-  "cpu": {
-    "format": "<span color='#FF9F0A'>  </span>{usage}% ",
+  // Streams from the resident `sysmon run` app (autostarted by Hyprland) rather
+  // than polling, so the three per-monitor copies stay cheap.
+  "custom/sysmon": {
+    "exec": "~/.config/hypr/scripts/sysmon/sysmon bar",
+    "return-type": "json",
+    "format": "{}",
+    "on-click": "~/.config/hypr/scripts/sysmon/sysmon toggle",
     "tooltip": true
   },
   "clock": {

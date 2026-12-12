@@ -84,6 +84,7 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("dunst")
 
 	hl.exec_cmd(os.getenv("HOME") .. "/.config/hypr/scripts/caps-lock.sh watch")
+	hl.exec_cmd(os.getenv("HOME") .. "/.config/hypr/scripts/sysmon/sysmon run")
 
 	-- Holds a systemd idle inhibitor while audio plays, so hypridle's 300s lock
 	-- and 330s blank listeners can't straddle a track ending — which previously
@@ -299,7 +300,8 @@ end
 
 -- Localhost apps — open as dedicated app windows (Chromium --app)
 -- Convention: config/admin apps share the primary app's key with an extra CTRL modifier.
-hl.bind(mainMod .. " + CTRL + A", hl.dsp.exec_cmd("helium-browser --app=http://localhost:8080")) -- ollama (admin)
+hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("helium-browser --app=http://127.0.0.1:3100")) -- hermes-panel
+hl.bind(mainMod .. " + CTRL + A",hl.dsp.exec_cmd("helium-browser --app=http://localhost:8080")) -- ollama (admin)
 
 -- Single-monitor toggle — collapse onto Left/Center/Right; press again to restore
 hl.bind(mainMod .. " + CTRL + L", hl.dsp.exec_cmd(scripts .. "/single-monitor-toggle.sh L"))

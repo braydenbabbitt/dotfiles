@@ -45,8 +45,8 @@
 #battery,
 #custom-audio,
 #backlight,
-#custom-temperature,
 #custom-claude,
+#custom-sysmon,
 #custom-spotify,
 #custom-spotify-prev,
 #custom-spotify-playpause,
@@ -55,9 +55,7 @@
 #image-spotify-art,
 #image.spotify-art,
 #spotify-art,
-#image,
-#memory,
-#cpu {
+#image {
   background-color: transparent;
   padding: 2px 2px; /* 保持内部间距 */
   border-width: 0px;
@@ -160,7 +158,6 @@
   letter-spacing: -1px;
 }
 
-#custom-temperature.critical,
 #custom-audio.muted {
   color: #ff0000;
   padding-top: 0;
@@ -172,10 +169,8 @@
 #backlight:hover,
 #battery:hover,
 #custom-audio:hover,
-#custom-temperature:hover,
 #custom-claude:hover,
-#memory:hover,
-#cpu:hover,
+#custom-sysmon:hover,
 #clock:hover,
 #custom-lock:hover,
 #custom-sleep:hover,
