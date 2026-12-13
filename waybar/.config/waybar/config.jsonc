@@ -207,13 +207,15 @@
   },
   "custom/claude": {
     "exec": "~/.config/hypr/scripts/claude-usage.sh",
-    "on-click": "~/.config/hypr/scripts/claude-usage.sh cycle",
+    "on-click": "~/.config/hypr/scripts/claude-usage.sh toggle-provider",
+    "on-click-right": "~/.config/hypr/scripts/claude-usage.sh cycle-bucket",
     "return-type": "json",
     "format": "{}",
     // 5 minutes, not seconds: api/oauth/usage rate limits after a handful of
     // requests (429, retry-after ~5min), and this module runs once per output
-    // — 3 monitors means 3 near-simultaneous calls per tick. The script also
-    // caches the response on disk and serves the last good one on failure.
+    // — 3 monitors means 3 near-simultaneous calls per tick. Both Claude and
+    // Antigravity responses are cached on disk with a shared lock and fall
+    // back to the last good response on failure.
     "interval": 300,
     "signal": 8,
     "tooltip": true
