@@ -209,3 +209,19 @@
   font-weight: 500;
   font-style: italic;
 }
+
+#custom-heavy {
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+#custom-heavy.loading {
+  background-color: rgba(250, 179, 135, 0.85);
+  color: #1e1e2e;
+}
+
+#custom-heavy.busy {
+  background-color: rgba(243, 139, 168, 0.9);
+  color: #1e1e2e;
+}

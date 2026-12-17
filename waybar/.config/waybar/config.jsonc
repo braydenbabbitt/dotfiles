@@ -30,6 +30,7 @@
     "custom/mic",
     "custom/audio",
     // "backlight",
+    "custom/heavy",
     "custom/sysmon",
     "custom/claude",
     "clock"
@@ -204,6 +205,16 @@
     "exec": "~/.config/hypr/scripts/cava-waybar.sh",
     "format": "{}",
     "tooltip": false
+  },
+  // hermes-panel's "heavy task running, do not touch" warning: no text (so
+  // hidden) unless a heavy model is loading or loaded. hp's web service sends
+  // the desktop notifications; this only shows the state.
+  "custom/heavy": {
+    "exec": "~/.local/bin/hp heavy status",
+    "return-type": "json",
+    "format": "{}",
+    "interval": 15,
+    "tooltip": true
   },
   "custom/claude": {
     "exec": "~/.config/hypr/scripts/claude-usage.sh",
